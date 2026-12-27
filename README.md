@@ -3,7 +3,7 @@
 [Lamhix](https://lamhix.com) on macOS, with one line:
 
 ```sh
-brew install --cask lamhix/tap/lamhix
+brew install lamhix/tap/lamhix
 ```
 
 macOS stops it the first time: press **Done**, then **Open Anyway** in System Settings,
