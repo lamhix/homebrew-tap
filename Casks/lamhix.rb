@@ -1,0 +1,33 @@
+cask "lamhix" do
+  version "0.2.0"
+  sha256 "550b972d20754b46bc66686f2790bb6f15b77197ba14fff951f9c5507f26ad41"
+
+  url "https://github.com/lamhix/lamhix/releases/download/v#{version}/lamhix-#{version}-macos-universal.dmg"
+  name "Lamhix"
+  desc "Keyboard launcher for apps, files, windows, clipboard history and extensions"
+  homepage "https://lamhix.com/"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  auto_updates true
+  depends_on :macos
+
+  app "Lamhix.app"
+
+  uninstall quit: "com.lamhix.launcher"
+
+  # Start at login is here and not above: that runs at each upgrade too, and would turn it off.
+  zap launchctl: "com.lamhix.launcher",
+      trash:     [
+        "~/Library/Application Support/lamhix",
+        "~/Library/Caches/lamhix",
+      ]
+
+  caveats <<~EOS
+    macOS doesn't open Lamhix the first time, as Apple hasn't checked it. Open it once, then
+    press Open Anyway at the bottom of System Settings > Privacy & Security.
+  EOS
+end
